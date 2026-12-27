@@ -49,7 +49,7 @@ function ResetPasswordForm() {
   // that code for a session as soon as it's created — doing it again here
   // would reuse an already-spent code verifier and fail, which is exactly
   // what was happening. So this just checks whether that automatic
-  // exchange left us with a real session; that's what confirms the link
+  // exchange produced a real session; that's what confirms the link
   // was valid, for both the `?code=` flow and any older hash-based one.
   useEffect(() => {
     let cancelled = false

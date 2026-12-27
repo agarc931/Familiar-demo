@@ -37,24 +37,25 @@ export default function PrivacyPage() {
 
         <div className="flex flex-col gap-4 text-sm leading-relaxed" style={{ color: 'var(--text-muted)' }}>
           <p>
-            Your journal entries and tarot reading history are encrypted and saved on your own device. We don&apos;t
-            keep a copy.
+            Your journal entries and tarot reading history are encrypted and saved on your own device. The
+            server doesn&apos;t keep a copy.
           </p>
           <p>
             Parts of them do leave your device when you use the advisor. If your message mentions tarot, cards, or
-            readings, we send up to five recent readings and short excerpts (up to 400 characters each) from up to
-            five recent journal entries, with their dates, titles, and moods. If you choose &ldquo;Ask the advisor
-            about this entry,&rdquo; an excerpt of that entry becomes part of your message
-            and also appears in the page&apos;s web address, so it can stay in your browser history.
+            readings, up to five recent readings are sent, with short excerpts (up to 400 characters each) from up to
+            five recent journal entries and their dates, titles, and moods. If you choose &ldquo;Ask the advisor
+            about this entry&rdquo; or &ldquo;Discuss with Advisor,&rdquo; an excerpt of that entry, or the cards in
+            that reading, becomes part of your message and also appears in the page&apos;s web address, so it can stay in your browser history.
           </p>
           <p>
-            Those excerpts, your chat messages, and the names of your saved supplies pass through our server to our
-            AI provider, Anthropic, to write the reply. We don&apos;t save them. Anthropic may keep them for a
-            limited time under its own data retention policy.
+            Those excerpts, your chat messages, and the names of your saved supplies pass through the app&apos;s server to
+            its AI provider (Anthropic, or Google if this copy is set up with a Gemini key) to write the reply. The app doesn&apos;t save them. The provider may keep
+            them for a limited time under its own policy, and on Google&apos;s free tier may use them to improve its
+            products.
           </p>
           <p>
-            Your supply catalog is stored in our database so the advisor
-            can read it. We log basic usage of the advisor (which model answered, token counts, and an estimated
+            Your supply catalog is stored in the app&apos;s database so the advisor
+            can read it. The app logs basic usage of the advisor (which model answered, token counts, and an estimated
             cost) to manage usage limits — never the text of your messages.
           </p>
         </div>

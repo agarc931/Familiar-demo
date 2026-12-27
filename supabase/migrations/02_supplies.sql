@@ -14,6 +14,10 @@ create index supplies_user_id_idx on public.supplies (user_id);
 
 alter table public.supplies enable row level security;
 
+-- Newer Supabase projects give no access to a new table until it is granted.
+-- Row-level security still decides which rows each person can reach.
+grant select, insert, update, delete on public.supplies to authenticated;
+
 create policy "Users can read their own supplies"
   on public.supplies for select
   to authenticated

@@ -66,9 +66,9 @@ function WelcomeGate({ onContinue, submitting, error }: {
           <p className="font-medium mb-1">Your journal is saved on this device</p>
           <p style={{ color: 'var(--text-muted)' }}>
             Your journal and saved tarot readings are stored only in this browser on this device. They don&apos;t
-            sync, and we can&apos;t recover them if you clear your browser data or lose the device. If you ask the
+            sync, and they can&apos;t be recovered if you clear your browser data or lose the device. If you ask the
             advisor about an entry, or your message mentions tarot, cards, or readings, short excerpts from recent
-            entries and readings are sent to our AI provider to answer you.
+            entries and readings are sent to the AI provider to answer you.
           </p>
         </div>
       </div>

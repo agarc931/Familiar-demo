@@ -11,7 +11,7 @@ export function createServiceClient() {
 
   if (!url || !serviceKey) {
     throw new Error(
-      'Supabase service role is not configured. Add SUPABASE_SERVICE_ROLE_KEY to .env.local — Project Settings > API > service_role (secret) in the Supabase dashboard.'
+      'Supabase service role is not configured. Add SUPABASE_SERVICE_ROLE_KEY to .env.local — the secret key (service_role in older projects) from the Supabase dashboard.'
     )
   }
 

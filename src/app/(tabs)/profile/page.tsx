@@ -23,7 +23,7 @@ export default function AccountPage() {
     const { error } = await createClient().auth.signOut()
     if (error) {
       console.error('Could not sign out:', error)
-      setError('We couldn’t sign you out. Check your connection and try again.')
+      setError('Couldn’t sign you out. Check your connection and try again.')
       setSigningOut(false)
       return
     }

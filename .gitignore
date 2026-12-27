@@ -41,5 +41,8 @@ yarn-error.log*
 *.tsbuildinfo
 next-env.d.ts
 
+# written by `next dev`
+/AGENTS.md
+
 # evaluation output
 /evals/results/

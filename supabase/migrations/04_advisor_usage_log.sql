@@ -18,4 +18,7 @@ create table public.advisor_usage_log (
 
 alter table public.advisor_usage_log enable row level security;
 
+-- Newer Supabase projects need this even for the service-role key.
+grant select, insert on public.advisor_usage_log to service_role;
+
 create index advisor_usage_log_user_created_idx on public.advisor_usage_log (user_id, created_at);

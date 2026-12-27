@@ -1,4 +1,3 @@
-import Anthropic from '@anthropic-ai/sdk'
 import {
   ADVISOR_MAX_HISTORY_MESSAGE_CHARS,
   ADVISOR_MAX_HISTORY_MESSAGES,
@@ -6,7 +5,8 @@ import {
 } from '@/lib/advisor/limits'
 import { buildAdvisorPrompts } from '@/lib/advisor/prompt'
 import { parseMessages, sanitizeReadingContext, shortText } from '@/lib/advisor/request'
-import { MODEL_NAME, runAdvisorTurn } from '@/lib/advisor/respond'
+import { getProvider } from '@/lib/advisor/provider'
+import { runAdvisorTurn } from '@/lib/advisor/respond'
 import { MAX_SUPPLY_NAME_LENGTH, supabaseSupplyStore, type SupplyStore } from '@/lib/advisor/supplies'
 import { hasReachedDailyLimit, logUsage } from '@/lib/advisor/usage'
 import { createClient } from '@/lib/supabase/server'
@@ -18,9 +18,9 @@ const MAX_PROMPT_SUPPLIES = 200
 const refuse = (error: string, status: number) => Response.json({ error }, { status })
 
 export async function POST(request: Request) {
-  const apiKey = process.env.ANTHROPIC_API_KEY
-  if (!apiKey) {
-    console.error('ANTHROPIC_API_KEY is not set.')
+  const provider = getProvider()
+  if (!provider) {
+    console.error('Neither ANTHROPIC_API_KEY nor GEMINI_API_KEY is set.')
     return refuse('The Book of Shadows is not available right now.', 500)
   }
 
@@ -60,11 +60,11 @@ export async function POST(request: Request) {
   })
 
   try {
-    const { reply, altarLayout, usage } = await runAdvisorTurn({ client: new Anthropic({ apiKey }), messages, prompts, store })
-    await logUsage(userId, MODEL_NAME, usage)
+    const { reply, altarLayout, usage } = await runAdvisorTurn({ client: provider.client, messages, prompts, store })
+    await logUsage(userId, provider.model, usage)
     return Response.json({ reply, altarLayout })
   } catch (err) {
-    console.error('Claude API error:', err)
+    console.error('AI provider error:', err)
     return refuse('The Book of Shadows could not be reached. Please try again shortly.', 502)
   }
 }

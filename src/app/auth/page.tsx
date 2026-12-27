@@ -498,7 +498,7 @@ function ForgotPasswordForm({ onBack }: { onBack: () => void }) {
         <div>
           <p className="font-semibold" style={{ color: 'var(--text)' }}>Check your inbox</p>
           <p className="text-sm mt-1.5 leading-relaxed" style={{ color: 'var(--text-muted)' }}>
-            We sent a reset link to<br />
+            A reset link was sent to<br />
             <span className="font-medium" style={{ color: 'var(--text)' }}>{email}</span>
           </p>
         </div>
@@ -518,7 +518,7 @@ function ForgotPasswordForm({ onBack }: { onBack: () => void }) {
   return (
     <form onSubmit={handleSubmit} noValidate className="flex flex-col gap-4">
       <p className="text-sm leading-relaxed" style={{ color: 'var(--text-muted)' }}>
-        Enter your email and we&apos;ll send you a link to reset your password.
+        Enter your email to get a link to reset your password.
       </p>
 
       <Field

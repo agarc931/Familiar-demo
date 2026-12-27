@@ -54,7 +54,7 @@ export function useProfile() {
       // check `instanceof Error` would only ever show a generic message.
       if (error) {
         console.error('Could not update profile:', error)
-        throw new Error('We couldn’t save your changes. Please try again.')
+        throw new Error('Couldn’t save your changes. Please try again.')
       }
       setProfile(data)
       return data

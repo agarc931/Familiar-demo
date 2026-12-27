@@ -28,6 +28,10 @@ create policy "Users can update their own profile"
 revoke update on public.profiles from anon, authenticated;
 grant update (onboarding_completed) on public.profiles to authenticated;
 
+-- Newer Supabase projects give no access to a new table until it is granted.
+-- Row-level security still decides which rows each person can reach.
+grant select on public.profiles to authenticated, service_role;
+
 create function public.set_updated_at()
 returns trigger
 language plpgsql

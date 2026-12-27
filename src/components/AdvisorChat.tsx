@@ -69,6 +69,15 @@ function buildGreeting(moon: MoonPhase, supplyNames: string[]): string {
   return `${skyLine}\n\nWhat draws your attention this evening?`
 }
 
+// The model writes light Markdown. Show its bold text and bullets, and leave
+// everything else as plain text. React escapes it, so no HTML can get in.
+function formatReply(text: string) {
+  return text
+    .replace(/^[ \t]*[*-][ \t]+/gm, '• ')
+    .split(/\*\*(.+?)\*\*/g)
+    .map((part, i) => (i % 2 ? <strong key={i}>{part}</strong> : part))
+}
+
 function TypingDots() {
   return (
     <div className="flex gap-1 items-center py-0.5">
@@ -185,7 +194,7 @@ export function AdvisorChat({ initialPrompt }: { initialPrompt?: string }) {
                     : { background: 'var(--acc)', color: '#fff' }
                 }
               >
-                {msg.text}
+                {msg.role === 'advisor' ? formatReply(msg.text) : msg.text}
               </div>
               {msg.altarLayout && <AltarLayoutGrid layout={msg.altarLayout} />}
             </div>

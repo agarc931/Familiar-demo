@@ -56,8 +56,8 @@ const SUPPLY_TOOLS: Anthropic.Tool[] = [
 // fixed (a standard witchcraft correspondence), so the model only supplies
 // which items go where, not the elements themselves.
 // Card names are a separate field limited to the 78 real cards, and
-// parseAltarLayout checks them again, so an invented card can't reach the
-// diagram. (The written reply has no such guarantee.)
+// parseAltarLayout checks them again, so an invented card never gets card
+// art. (Its label, and the written reply, have no such guarantee.)
 const ALTAR_ITEM_SCHEMA = {
   type: 'object',
   properties: {

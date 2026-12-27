@@ -7,6 +7,10 @@ create table public.age_confirmations (
 
 alter table public.age_confirmations enable row level security;
 
+-- Newer Supabase projects give no access to a new table until it is granted.
+-- Row-level security still decides which rows each person can reach.
+grant select, insert on public.age_confirmations to authenticated;
+
 create policy "Users can read their own age confirmation"
   on public.age_confirmations for select
   to authenticated

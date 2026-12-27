@@ -641,7 +641,7 @@ export default function JournalPage() {
             <FeatherIcon className="w-8 h-8" style={{ color: 'var(--text-muted)' } as React.CSSProperties} />
             <p className="text-sm font-medium" style={{ color: 'var(--text)' }}>No entries yet</p>
             <p className="text-xs" style={{ color: 'var(--text-muted)' }}>
-              Encrypted and saved only on this device. If you ask the advisor about an entry, or mention tarot, cards, or readings, short excerpts are sent to our AI provider to answer you.
+              Encrypted and saved only on this device. If you ask the advisor about an entry, or mention tarot, cards, or readings, short excerpts are sent to the AI provider to answer you.
             </p>
           </div>
         ) : (
